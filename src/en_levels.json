@@ -1,0 +1,127 @@
+{
+ "keep": [
+  "official alert",
+  "ublic alert feed",
+  "flood alert",
+  "alert records",
+  "between alert and action"
+ ],
+ "rules": [
+  [
+   "Advisories and alerts",
+   "Watch notices and danger signals"
+  ],
+  [
+   "advisories and alerts",
+   "watch notices and danger signals"
+  ],
+  [
+   "An advisory or alert",
+   "A watch or danger signal"
+  ],
+  [
+   "an advisory or alert",
+   "a watch or danger signal"
+  ],
+  [
+   "no advisory or alert",
+   "no watch or danger signal"
+  ],
+  [
+   "advisory and alert",
+   "watch and danger signal"
+  ],
+  [
+   "No notices, advisories or alerts",
+   "No records, watches or danger signals"
+  ],
+  [
+   "Advisory",
+   "Watch"
+  ],
+  [
+   "an advisory",
+   "a watch"
+  ],
+  [
+   "An advisory",
+   "A watch"
+  ],
+  [
+   "advisories",
+   "watches"
+  ],
+  [
+   "advisory",
+   "watch"
+  ],
+  [
+   "false-alert tests",
+   "false-signal tests"
+  ],
+  [
+   "False alerts",
+   "False danger signals"
+  ],
+  [
+   "an alert",
+   "a danger signal"
+  ],
+  [
+   "Alert",
+   "Danger signal"
+  ],
+  [
+   "alerts",
+   "danger signals"
+  ],
+  [
+   "alert",
+   "danger signal"
+  ],
+  [
+   "(Notice)",
+   "(Record)"
+  ],
+  [
+   "Notice:",
+   "Record:"
+  ],
+  [
+   "Alarm: a",
+   "Danger signal: a"
+  ]
+ ],
+ "js": [
+  [
+   "\"Alert\"",
+   "\"Danger signal\"",
+   2
+  ],
+  [
+   "\"Advisory\"",
+   "\"Watch\"",
+   2
+  ],
+  [
+   "\"Notice\"",
+   "\"Record\"",
+   2
+  ],
+  [
+   "No notices, advisories or alerts so far.",
+   "No records, watches or danger signals so far.",
+   1
+  ],
+  [
+   "\"Warning sign\"",
+   "\"Watch closely\"",
+   1
+  ],
+  [
+   "\"Watching. No alarm.\"",
+   "\"No unusual signal.\"",
+   1
+  ]
+ ]
+}
