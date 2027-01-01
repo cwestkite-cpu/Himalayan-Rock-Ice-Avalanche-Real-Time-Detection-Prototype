@@ -15,7 +15,7 @@ once('Nepal: COD-AB; other countries: Natural Earth 10m admin 0; disputed sectio
 once('Borders: COD-AB (Nepal) and Natural Earth 10m (other countries), as drawn in the sources; disputed sections are not marked.', 'Borders: Natural Earth 10m (public domain); disputed sections and claim lines are dashed; no line implies a legal boundary.', 'border credit');
 once('<span><i class="ln bd"></i>Borders</span>', '<span><i class="ln bd"></i>Borders</span><span><i class="ln bd dsp"></i>Disputed borders</span>', 'legend');
 once('Country borders as in the sources.', 'Borders from Natural Earth, disputed sections dashed. They do not imply legal boundaries.', 'legend text');
-once('Generated automatically by a student prototype from open seismic data. Not an official warning; it may be wrong.', 'NOT AN OFFICIAL WARNING. Generated automatically from open seismic data, for research and data tracking. It may be wrong.', 'alarm notice');
+once('Generated automatically by a student prototype from open seismic data. Not an official warning; it may be wrong.', 'NOT AN OFFICIAL GOVERNMENT WARNING. Generated automatically from open seismic data, for research and data tracking. It may be wrong.', 'alarm notice');
 once('class="pop-net">NOT AN', 'class="pop-net pop-legal">NOT AN', 'alarm notice class');
 // level names in English: Record / Watch / Danger signal (the words official alert, flood alert etc. stay)
 const EN = JSON.parse(r('src/en_levels.json')), cut = h.lastIndexOf('<script>');

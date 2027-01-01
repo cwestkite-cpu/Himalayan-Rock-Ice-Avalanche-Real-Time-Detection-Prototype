@@ -28,7 +28,7 @@ document.querySelector('.main').after(mk(`<div class="tabpage" id="pgMore">
     <h2>India</h2>${tel(112, 'All emergencies')}
     <h2>Bhutan</h2>${tel(113, 'Police')}${tel(112, 'Ambulance')}${tel(110, 'Fire')}
     <h2>Tibet</h2>${tel(110, 'Police')}${tel(120, 'Ambulance')}${tel(119, 'Fire')}</div>
-  <div class="panel"><p style="padding-top:14px"><b>For data research and tracking. Not an official warning.</b></p><p>Boundaries on the map do not imply legal borders or any position on a territory.</p></div></div>`));
+  <div class="panel"><p style="padding-top:14px"><b>For data research and tracking. Not an official government warning.</b></p><p>Boundaries on the map do not imply legal borders or any position on a territory.</p></div></div>`));
 
 // event detail: go to the map
 const vm = mk('<button type="button" class="app-only" data-do="map" style="margin-top:10px;font-weight:650;border:0;background:#e2e8eb">View on map</button>'); $('secDetail').append(vm);
@@ -48,7 +48,7 @@ const aboutLang = () => { const t = I18N.lang !== 'en' && !full; en.hidden = t; 
 $('aboutSw').addEventListener('click', () => { full = !full; aboutLang(); ab.scrollTop = 0; });
 
 // standing notice on every screen, and the sources page
-const NOTE = '<span>For data research and tracking</span><b>Not an official warning</b><span>Borders are not legal boundaries</span>';
+const NOTE = '<span>For data research</span><b>Not an official government warning</b><span>Borders are not legal boundaries</span>';
 $('banner').before(mk(`<button type="button" id="notice" data-do="sources">${NOTE}</button>`));
 const so = mk('<div class="drawer about" id="sources"><div class="head"><b>Sources and licences</b><button id="btnCloseSources" type="button">Close</button></div></div>');
 so.append($('srcTpl').content); B.append(so); $('btnCloseSources').addEventListener('click', () => so.classList.remove('open'));
@@ -58,7 +58,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') so.classList.remove('
 // first start
 const wel = mk(`<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welT" hidden>${seg()}<img src="icon-192.png" alt=""><h2 id="welT">Listening for collapsing ice and rock</h2>
   <p>This app listens to four open seismic stations across the central Himalaya. It looks for the signal of a rock and ice collapse, which can turn into a flood downstream.</p>
-  <div class="warn"><p><b>For data research and tracking. Not an official warning.</b></p><p>Student prototype. It is not a warning system and must not be used as one.</p><p>Its notices can be wrong or missing. Always follow official warnings.</p><p>Boundaries on the map do not imply legal borders or any position on a territory.</p><p style="margin:0">Notices arrive only while this app is open on the screen.</p></div>
+  <div class="warn"><p><b>For data research and tracking. Not an official government warning.</b></p><p>Student prototype. It is not a warning system and must not be used as one.</p><p>Its notices can be wrong or missing. Always follow official warnings.</p><p>Boundaries on the map do not imply legal borders or any position on a territory.</p><p style="margin:0">Notices arrive only while this app is open on the screen.</p></div>
   <p style="margin-top:16px"><small>Starting turns on sound and asks to send notifications.</small></p><button type="button" class="go">Start watching</button></div>`);
 B.append(wel); wel.hidden = store.get('rid_seen') === '1';
 wel.querySelector('.go').addEventListener('click', () => { store.set('rid_seen', '1'); wel.hidden = true; window.RID_NATIVE && RID_NATIVE.askNotifications(); });

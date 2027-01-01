@@ -45,10 +45,10 @@ const T = [
 ["India", "인도", "भारत"],
 ["Bhutan", "부탄", "भुटान"],
 ["Tibet", "티베트", "तिब्बत"],
-["For data research and tracking", "연구·자료 추적용", "अनुसन्धान र तथ्याङ्कका लागि"],
-["Not an official warning", "공식 경보 아님", "आधिकारिक चेतावनी होइन"],
+["For data research", "연구·자료 추적용", "अनुसन्धान र तथ्याङ्कका लागि"],
+["Not an official government warning", "국가 공식 경보 아님", "सरकारी आधिकारिक चेतावनी होइन"],
 ["Borders are not legal boundaries", "국경 표시는 법적 효력 없음", "सीमा रेखाको कानुनी मान्यता छैन"],
-["For data research and tracking. Not an official warning.", "연구와 자료 추적을 위한 앱이며, 공식 경보가 아닙니다.", "यो एप अनुसन्धान र तथ्याङ्क हेर्नका लागि हो, आधिकारिक चेतावनी होइन।"],
+["For data research and tracking. Not an official government warning.", "연구와 자료 추적을 위한 앱이며, 국가 차원의 공식 경보가 아닙니다.", "यो एप अनुसन्धान र तथ्याङ्क हेर्नका लागि हो, सरकारी आधिकारिक चेतावनी होइन।"],
 ["Boundaries on the map do not imply legal borders or any position on a territory.", "지도의 국경은 참고용으로 법적 효력이 없으며, 영토에 대한 입장을 나타내지 않습니다.", "नक्साका सीमा रेखा सन्दर्भका लागि मात्र हुन्। तिनको कानुनी मान्यता छैन र तिनले कुनै भूभागबारे धारणा जनाउँदैनन्।"],
 ["Sources", "출처", "स्रोत"],
 ["Sources and licences", "자료 출처", "तथ्याङ्कका स्रोत"],
@@ -62,8 +62,8 @@ const T = [
 ["The lines are generalised and can lie some way from the real ones. The detection does not use them.", "국경선은 단순하게 그려 실제 위치와 차이가 있을 수 있습니다. 붕괴 신호 분석에는 사용하지 않습니다.", "सीमा रेखा सरल बनाइएकाले वास्तविक स्थानभन्दा केही फरक हुन सक्छ। संकेतको विश्लेषणमा यसको प्रयोग हुँदैन।"],
 ["Disputed borders", "국경 분쟁 구간", "विवादित सीमा"],
 ["Glaciers: RGI 7.0 outlines. Rivers: derived from the terrain model, thicker with a larger basin. Borders from Natural Earth, disputed sections dashed. They do not imply legal boundaries.", "빙하는 RGI 7.0 자료이며, 강은 지형 자료로 계산해 유역이 넓을수록 굵게 표시했습니다. 국경은 Natural Earth 자료로, 분쟁 구간은 점선입니다. 법적 효력은 없습니다.", "हिमनदीको तथ्याङ्क RGI 7.0 बाट लिइएको हो। नदीहरू भूभागको तथ्याङ्कबाट निकालिएका हुन्; जलाधार ठूलो भए रेखा बाक्लो देखिन्छ। सीमा Natural Earth को हो र विवादित खण्ड टुक्रे रेखामा छ। यसको कानुनी मान्यता छैन।"],
-["NOT AN OFFICIAL WARNING. Generated automatically from open seismic data, for research and data tracking. It may be wrong.", "공식 경보가 아닙니다. 공개된 지진 관측 자료를 자동으로 분석한 연구용 정보로, 실제와 다를 수 있습니다.", "यो आधिकारिक चेतावनी होइन। सार्वजनिक भूकम्पीय तथ्याङ्कको स्वचालित विश्लेषणबाट तयार गरिएको अनुसन्धानमूलक जानकारी हो, वास्तविक अवस्था फरक हुन सक्छ।"],
-["Research data, not an official warning.", "연구용 정보이며 공식 경보가 아닙니다.", "अनुसन्धानमूलक जानकारी, आधिकारिक चेतावनी होइन।"],
+["NOT AN OFFICIAL GOVERNMENT WARNING. Generated automatically from open seismic data, for research and data tracking. It may be wrong.", "국가 차원의 공식 경보가 아닙니다. 공개된 지진 관측 자료를 자동으로 분석한 연구용 정보로, 실제와 다를 수 있습니다.", "यो सरकारी आधिकारिक चेतावनी होइन। सार्वजनिक भूकम्पीय तथ्याङ्कको स्वचालित विश्लेषणबाट तयार गरिएको अनुसन्धानमूलक जानकारी हो, वास्तविक अवस्था फरक हुन सक्छ।"],
+["Research data, not an official government warning.", "연구용 정보이며 국가 차원의 공식 경보가 아닙니다.", "अनुसन्धानमूलक जानकारी, सरकारी आधिकारिक चेतावनी होइन।"],
 ["Himalayan Rock-Ice Avalanche Detector", "히말라야 빙하·암석 붕괴 관측", "हिमालयमा हिउँ र चट्टान खसेको मापन"],
 ["Live", "실시간", "प्रत्यक्ष"],
 ["Starting", "준비 중", "तयारी हुँदै"],
@@ -167,7 +167,7 @@ const T = [
 ["India: 112", "인도: 112", "भारत: 112"],
 ["Bhutan: police 113 · ambulance 112 · fire 110", "부탄: 경찰 113, 구급 112, 소방 110", "भुटान: प्रहरी 113, एम्बुलेन्स 112, दमकल 110"],
 ["Tibet: police 110 · ambulance 120 · fire 119", "티베트: 경찰 110, 구급 120, 소방 119", "तिब्बत: प्रहरी 110, एम्बुलेन्स 120, दमकल 119"],
-["Generated automatically by a student prototype from open seismic data. Not an official warning; it may be wrong.", "학생 시제품이 공개 지진 자료로 자동 생성한 내용입니다. 공식 경보가 아니며 틀릴 수 있습니다.", "खुला भूकम्पीय तथ्याङ्कबाट विद्यार्थीको नमुनाले स्वतः बनाएको। यो आधिकारिक चेतावनी होइन; गलत हुन सक्छ।"],
+["Generated automatically by a student prototype from open seismic data. Not an official warning; it may be wrong.", "학생 시제품이 공개 지진 자료로 자동 생성한 내용입니다. 국가 차원의 공식 경보가 아니며 틀릴 수 있습니다.", "खुला भूकम्पीय तथ्याङ्कबाट विद्यार्थीको नमुनाले स्वतः बनाएको। यो सरकारी आधिकारिक चेतावनी होइन; गलत हुन सक्छ।"],
 ["View map", "지도 보기", "नक्सा हेर्नुहोस्"],
 ["Example position: source of the 26 August 2026 collapse (test)", "2026년 8월 26일 붕괴 지점(예시)", "२६ अगस्ट २०२६ को घटनास्थल (नमुना)"],
 ["Most likely path: shown on the map, following the valley downhill from the listed position (it starts {} km from it).", "토석류나 홍수가 발생하면 지도에 표시된 계곡을 따라 내려올 가능성이 가장 큽니다(발생 지점에서 {}km 떨어진 곳부터 표시).", "लेदोसहितको बाढी आएमा नक्सामा देखाइएको उपत्यका हुँदै तल झर्ने सम्भावना सबैभन्दा बढी छ (घटनास्थलबाट {} किमी टाढादेखि देखाइएको)।"],
@@ -517,7 +517,7 @@ const CT = t => { const c = t.trim(); if (c === 'UTC') return lang === 'ko' ? '�
 const C2 = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
 if (C2) for (const f of ['fillText', 'strokeText', 'measureText']) { const o = C2[f]; C2[f] = function (t, ...a) { return o.call(this, lang !== 'en' && typeof t === 'string' ? CT(t) : t, ...a); }; }
 // notifications in the chosen language
-if (window.Notification) { const N = window.Notification; const W = function (t, o) { return new N(tr(t), Object.assign({}, o, { body:tr('Research data, not an official warning.\n' + ((o && o.body) || '')) })); }; W.requestPermission = (...a) => N.requestPermission(...a); Object.defineProperty(W, 'permission', { get:() => N.permission }); W.prototype = N.prototype; window.Notification = W; }
+if (window.Notification) { const N = window.Notification; const W = function (t, o) { return new N(tr(t), Object.assign({}, o, { body:tr('Research data, not an official government warning.\n' + ((o && o.body) || '')) })); }; W.requestPermission = (...a) => N.requestPermission(...a); Object.defineProperty(W, 'permission', { get:() => N.permission }); W.prototype = N.prototype; window.Notification = W; }
 const pick = () => { try { const s = localStorage.getItem('rid_lang'); if (s) return s; } catch {} for (const l of navigator.languages || [navigator.language || 'en']) { const k = l.slice(0, 2); if (['ko', 'ne', 'en'].includes(k)) return k; } return 'en'; };
 window.I18N = {
   tr, get lang() { return lang; },
