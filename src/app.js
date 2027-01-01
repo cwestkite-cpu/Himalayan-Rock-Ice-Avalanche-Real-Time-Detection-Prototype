@@ -19,15 +19,16 @@ document.querySelector('.main').after(mk(`<div class="tabpage" id="pgAlerts" sty
   <button type="button" class="rowbtn" data-do="live"><span>Back to live</span></button></div></div>`));
 
 // More page
+const SOS = { Nepal:[[100, 'Police'], [101, 'Fire'], [102, 'Ambulance'], [1144, 'Tourist police']], India:[[112, 'All emergencies']], Bhutan:[[113, 'Police'], [112, 'Ambulance'], [110, 'Fire']], Tibet:[[110, 'Police'], [120, 'Ambulance'], [119, 'Fire']] };
+const SOS_NOTE = '<p class="sos-note">Each number works only inside the country listed. Elsewhere, call the local emergency number.</p>';
+// contact lines inside a notice: every number is a call link
+window.RID_TEL = () => SOS_NOTE + Object.entries(SOS).map(([c, v]) => `<div class="sos"><span class="sos-c">${c}</span><div>${v.map(([n, l]) => `<a href="tel:${n}"><span>${l}</span> <b>${n}</b></a>`).join('')}</div></div>`).join('');
 const tel = (n, l) => `<a class="rowbtn" href="tel:${n}"><span>${l}</span><b>${n}</b></a>`;
 document.querySelector('.main').after(mk(`<div class="tabpage" id="pgMore">
   <div class="panel"><h2>Language</h2>${seg()}<p class="tr-note"><small>The translation is by the project, not yet checked by a native speaker. The English text applies.</small></p></div>
   <div class="panel"><button type="button" class="rowbtn" data-do="about"><span>About this project</span></button><button type="button" class="rowbtn" data-do="settings"><span>Detector settings</span></button><button type="button" class="rowbtn" data-do="sources"><span>Sources and licences</span></button><a class="rowbtn" href="privacy.html" id="lnkPrivacy"><span>Privacy</span></a></div>
   <div class="panel"><h2>Emergency numbers</h2>
-    <h2>Nepal</h2>${tel(100, 'Police')}${tel(101, 'Fire')}${tel(102, 'Ambulance')}${tel(1144, 'Tourist police')}
-    <h2>India</h2>${tel(112, 'All emergencies')}
-    <h2>Bhutan</h2>${tel(113, 'Police')}${tel(112, 'Ambulance')}${tel(110, 'Fire')}
-    <h2>Tibet</h2>${tel(110, 'Police')}${tel(120, 'Ambulance')}${tel(119, 'Fire')}</div>
+    ${SOS_NOTE}${Object.entries(SOS).map(([c, v]) => `<h2>${c}</h2>${v.map(([n, l]) => tel(n, l)).join('')}`).join('')}</div>
   <div class="panel"><p style="padding-top:14px"><b>For data research and tracking. Not an official government warning.</b></p><p>Boundaries on the map do not imply legal borders or any position on a territory.</p></div></div>`));
 
 // event detail: go to the map

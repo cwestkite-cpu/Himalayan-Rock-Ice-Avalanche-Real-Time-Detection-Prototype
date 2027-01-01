@@ -16,6 +16,7 @@ const T = [
 ["About this project", "앱 소개", "एपबारे"],
 ["Detector settings", "관측 설정", "मापन सेटिङ"],
 ["Emergency numbers", "긴급 연락처", "आपतकालीन सम्पर्क"],
+["Each number works only inside the country listed. Elsewhere, call the local emergency number.", "표시된 나라 안에서 걸 때만 연결됩니다. 다른 나라에 계시면 현지 긴급번호로 전화하시기 바랍니다.", "यी नम्बर सम्बन्धित देशभित्रबाट मात्र लाग्छन्। अन्य देशमा हुनुहुन्छ भने त्यहीँको आपतकालीन नम्बरमा फोन गर्नुहोस्।"],
 ["Try it", "미리보기", "नमुना"],
 ["Preview a notice", "알림 미리보기", "सूचनाको नमुना हेर्नुहोस्"],
 ["Replay 26 August 2026, Rasuwa", "2026년 8월 26일 라수와 기록", "२६ अगस्ट २०२६, रसुवाको रेकर्ड"],

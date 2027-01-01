@@ -121,3 +121,8 @@ body.appui .pop-foot button { min-height:54px; border-radius:14px; font-size:17p
 #welcome img { width:68px; height:68px; border-radius:15px; } #welcome h2 { font-size:27px; line-height:1.25; margin:18px 0 10px; letter-spacing:-0.01em; } #welcome p { font-size:16px; line-height:1.6; margin:0 0 12px; } #welcome .seg3 { margin:0 0 24px; } #welcome .warn { background:#fff0e0; border-radius:var(--r); padding:14px 16px; }
 #welcome .go { margin-top:auto; min-height:56px; border:0; border-radius:14px; background:var(--ink); color:#fff; font-size:18px; font-weight:700; flex:none; }
 @media (max-height:500px) { body.appui { --ntc:22px; --tab:calc(46px + env(safe-area-inset-bottom)); --bar:calc(42px + env(safe-area-inset-top)); } #tabs button { flex-direction:row; justify-content:center; gap:6px; } body.appui #banner { right:auto; width:min(360px, 50vw); } }
+
+/* emergency numbers */
+.sos-note { margin:4px 0 10px; font-size:14px; line-height:1.45; } #pgMore .sos-note { padding:0 16px; }
+.sos { display:flex; gap:10px; align-items:flex-start; margin-top:8px; } .sos-c { flex:none; width:56px; padding-top:11px; font-weight:700; } .sos > div { display:flex; flex-wrap:wrap; gap:8px; }
+.sos a { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 13px; border:1.5px solid currentColor; border-radius:12px; color:inherit; text-decoration:none; font-size:15px; }
