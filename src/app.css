@@ -13,7 +13,7 @@ html[lang=ko] body { word-break:keep-all; overflow-wrap:anywhere; }
 .legend i.ln.bd.dsp { border-top-style:dashed; }
 .src-ko, .src-ne, html[lang=ko] .src-en, html[lang=ne] .src-en { display:none; } html[lang=ko] .src-ko, html[lang=ne] .src-ne { display:block; }
 #sources pre { white-space:pre-wrap; font:11.5px/1.5 Consolas, Menlo, monospace; color:#444; } .notice-box { border:2px solid var(--orange); background:#fff4e6; padding:10px 14px; margin:14px 0; } .notice-box p { margin:4px 0 !important; }
-.pop-scroll { display:flex; flex-direction:column; } .pop-scroll > * { flex:none; order:5; } #popTitle { order:0; } .pop-legal { order:1; border:2px solid currentColor; padding:9px 12px; font-weight:700; font-size:15px; } #popOverview { order:2; }
+.pop-scroll { display:flex; flex-direction:column; } .pop-scroll > * { flex:none; order:5; } #popTitle { order:0; } .pop-legal { order:1; border:2px solid currentColor; padding:9px 12px; font-weight:700; font-size:15px; } #popWhere { order:2; margin-top:10px; font-weight:700; } #popAdvice { order:3; } #popOverview { order:4; }
 
 body.appui { --ntc:38px; --bar:calc(52px + env(safe-area-inset-top)); --tab:calc(58px + env(safe-area-inset-bottom)); --bg:#eef1f3; --card:#fff; --ice:#0b6e99; --r:14px;
   overflow:hidden; background:var(--bg); font-family:system-ui, -apple-system, "Noto Sans KR", "Noto Sans Devanagari", sans-serif; -webkit-tap-highlight-color:transparent; }
@@ -113,7 +113,7 @@ body.appui .form input[type=number], body.appui .form select, body.appui .form i
 
 /* an alarm takes the whole screen; what to do comes straight after what and where */
 body.appui .pop { padding:0; z-index:40; } body.appui .pop-box { width:100%; height:100%; max-height:none; border:0; border-radius:0; box-shadow:none; animation:none; padding:calc(22px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
-body.appui #popTitle { order:0; font-size:28px; line-height:1.25; } body.appui #popOverview { order:2; font-size:16px; } body.appui #popAdvice { order:3; font-size:17px; line-height:1.5; } body.appui #popAdvice ul { margin:6px 0 0; padding-left:20px; } body.appui #popAdvice li { margin-bottom:8px; } body.appui #popAdvice li:first-child { font-weight:700; font-size:19px; } body.appui #popAssist { order:4; }
+body.appui #popTitle { order:0; font-size:28px; line-height:1.25; } body.appui #popWhere { font-size:17px; line-height:1.4; } body.appui #popOverview { order:4; font-size:16px; } body.appui #popAdvice { order:3; font-size:17px; line-height:1.5; } body.appui #popAdvice ul { margin:6px 0 0; padding-left:20px; } body.appui #popAdvice li { margin-bottom:8px; } body.appui #popAdvice li:first-child { font-weight:700; font-size:19px; } body.appui #popAssist { order:4; }
 body.appui .pop-foot button { min-height:54px; border-radius:14px; font-size:17px; } body.appui .pop-box.red #popAck { background:#fff; color:var(--red); } body.appui .pop-box.orange #popAck { background:var(--ink); color:#fff; }
 
 /* first start */
@@ -126,3 +126,10 @@ body.appui .pop-foot button { min-height:54px; border-radius:14px; font-size:17p
 .sos-note { margin:4px 0 10px; font-size:14px; line-height:1.45; } #pgMore .sos-note { padding:0 16px; }
 .sos { display:flex; gap:10px; align-items:flex-start; margin-top:8px; } .sos-c { flex:none; width:56px; padding-top:11px; font-weight:700; } .sos > div { display:flex; flex-wrap:wrap; gap:8px; }
 .sos a { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 13px; border:1.5px solid currentColor; border-radius:12px; color:inherit; text-decoration:none; font-size:15px; }
+
+/* status card after a notice was acknowledged while the signal goes on, or for 6 hours after it */
+.banner.hold { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; cursor:pointer; background:#fff4e6; border-bottom:2px solid var(--orange); } .banner.hold.hold-red { background:#fdecec; border-bottom-color:var(--red); } .banner.hold .b-again { margin-left:auto; }
+body.appui.t-map #banner.hold { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; align-items:center; background:#fff4e6; box-shadow:0 0 0 2px var(--orange), 0 4px 20px rgba(0,30,45,.22); } body.appui.t-map #banner.hold-red { background:#fdecec; box-shadow:0 0 0 2px var(--red), 0 4px 20px rgba(0,30,45,.22); }
+body.appui #banner.hold .b-title { grid-column:1; } body.appui #banner.hold .b-body { grid-column:1; color:var(--ink); } body.appui #banner.hold .b-again { grid-column:2; grid-row:1 / 3; min-height:46px; margin:0; padding:0 14px; border-radius:12px; font-weight:650; font-size:15px; }
+body.appui #banner.hold .b-title::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--orange); margin-right:8px; } body.appui #banner.hold-red .b-title::before { background:var(--red); }
+body.appui #banner.hold .b-title { text-wrap:balance; }

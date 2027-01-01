@@ -18,6 +18,27 @@ once('Country borders as in the sources.', 'Borders from Natural Earth, disputed
 once('</b><br>${tG.map(r).join("<br>")}</div>', '</b>${window.RID_TEL()}</div>', 'call links in a notice');
 once('Generated automatically by a student prototype from open seismic data. Not an official warning; it may be wrong.', 'NOT AN OFFICIAL GOVERNMENT WARNING. Generated automatically from open seismic data, for research and data tracking. It may be wrong.', 'alarm notice');
 once('class="pop-net">NOT AN', 'class="pop-net pop-legal">NOT AN', 'alarm notice class');
+// 1. after "Acknowledge" the status card keeps showing the signal (RID_HELD), and a tap opens the notice again (G.rev)
+once('function RE(){for(let B of G.alarms)B.ack=!0;', 'function RE(){G.rev=null;for(let B of G.alarms)B.ack=!0;', 'acknowledge');
+once('function oA(){let B=JB(),A=h("banner");if(!A)return;', `function RID_SOLVED(a){if(a.note&&a.note.startsWith("Subsequently attributed"))return!0;let e=a.key.startsWith("ev:")?G.events.find(x=>a.key.startsWith("ev:"+x.key+":")):a.note&&a.sigT?G.events.find(x=>x.check&&x.check.wave&&!x.check.wave.none&&Math.abs(x.check.wave.tOn-a.sigT)<4e5):null;return!!e&&!!e.check&&e.check.level==="usual"}
+function RID_HELD(){if(!kE())return null;let n=NA(),L=G.alarms.filter(a=>a.ack&&!a.test&&a.level!=="info"&&!!a.replay===(G.mode==="sim")&&n-a.t<216e5&&!RID_SOLVED(a));if(!L.length)return null;let on=L.some(a=>{let S=a.sigT!=null&&bB().find(x=>Z(x)===a.sigK),t=S&&HC(S).find(x=>Math.abs(x.tOn-a.sigT)<9e4);return!!t&&!!t.open&&t.tOn+t.dur*1e3>n-72e4});return{a:L.find(x=>x.level==="red")||L[0],on}}
+var RID_HK="";function RID_TICK(){let x=RID_HELD(),k=x?x.a.id+"|"+x.on:"";k!==RID_HK&&(RID_HK=k,oA())}
+function oA(){let B=JB(),A=h("banner");if(!A)return;let RH=RID_HELD();RH&&B&&B.level==="info"&&(B=null);`, 'held signal');
+once('let M="banner "+(B?B.level:I[0])', 'RH&&!B&&(I=["hold hold-"+RH.a.level,(RH.a.replay?"REPLAY: ":"")+(RH.on?"Possible collapse, signal continuing":"Possible collapse signal earlier"),[(RH.on?"Started around ":"Detected around ")+gA(RH.a.sigT||RH.a.t).slice(11)+" UTC.","Tap to read the notice again."].concat(C.length?["No connection to: "+C.map(H=>E[H]).join(", ")+"."]:[])]);let M="banner "+(B?B.level:I[0])', 'held card');
+once('`<div class="b-title">${r(I[1])}</div><div class="b-body">${r(I[2])}</div>`,Y=', '`<div class="b-title">${r(I[1])}</div><div class="b-body">${[].concat(I[2]).map(H=>"<span>"+r(H)+"</span>").join(" ")}</div>${RH?`<button type="button" class="b-again">Details</button>`:""}`,Y=', 'card text');
+once('let H=Y&&!B.popHidden,k=H?sE(B):"",s=H?[B.id,B.level,B.title,B.body,B.net||"",k].join("|"):"";if(H&&R.dataset.key!==s&&(R.dataset.key=s,R.className="pop-box "+B.level,R.innerHTML=lG(B,k,D)),', 'let P=Y&&!B.popHidden?B:!Y&&G.rev?G.rev:null,H=!!P,k=H?sE(P):"",s=H?[P.id,P.level,P.title,P.body,P.net||"",k].join("|"):"";if(H&&R.dataset.key!==s&&(R.dataset.key=s,R.className="pop-box "+P.level,R.innerHTML=lG(P,k,gA(P.t)+" UTC"+(P.replay?" (replay time)":""))),', 'notice again');
+once('h("banner").addEventListener("click",I=>{', 'h("banner").addEventListener("click",I=>{if(h("banner").classList.contains("hold")){let x=RID_HELD();x&&(G.rev=x.a,oA());return}', 'tap on the card');
+once('let Q=()=>{let I=JB();I&&!h("alarmPop").hidden', 'let Q=()=>{if(G.rev&&!h("alarmPop").hidden){G.rev=null,oA();return}let I=JB();I&&!h("alarmPop").hidden', 'close the notice');
+once('let M=JB();Q(),fM(),', 'let M=G.rev||JB(),RV=G.rev;Q(),fM(),RV&&RV.lat!=null&&RV.lon!=null&&iI(RV.lon,RV.lat,3.2),', 'view map');
+once('bG(B),ZC(),', 'bG(B),RID_TICK(),ZC(),', 'refresh the card');
+// 2. on a phone the map opens on central Nepal, not on the newest earthquake
+once('j.lon=B.lon,j.lat=B.lat,j.k=mG,m())}', 'YA.mode==="phone"||(j.lon=B.lon,j.lat=B.lat,j.k=mG),m())}', 'first view');
+once('let w=Math.max(1e-6,E*j.k),I=A/2/(yA*w)', 'YA.mode==="phone"&&!j.touched&&!j.set&&A>0&&Q>0&&document.body.classList.contains("appui")&&(j.set=1,j.lon=85.6,j.lat=28.2,j.k=(j.kMin||1)*1.35);let w=Math.max(1e-6,E*j.k),I=A/2/(yA*w)', 'phone view');
+// 3. the legend stays folded on a phone
+once('D&&F.hidden&&YA.mode==="phone"&&VC(!1),F.hidden=!D', 'F.hidden=!D', 'legend');
+// 4. place and advice first, then the details (order set in app.css)
+once('<div class="pop-title" id="popTitle">${r(B.title)}</div>', '<div class="pop-title" id="popTitle">${r(B.title)}</div><div id="popWhere">${E("Location",zG(B)).replace("<br>","")}</div>', 'place line');
+once('${E("Level",ug(B))}${E("Location",zG(B))}', '${E("Level",ug(B))}', 'place moved');
 // level names in English: Record / Watch / Danger signal (the words official alert, flood alert etc. stay)
 const EN = JSON.parse(r('src/en_levels.json')), cut = h.lastIndexOf('<script>');
 let st = h.slice(0, cut), js = h.slice(cut);
