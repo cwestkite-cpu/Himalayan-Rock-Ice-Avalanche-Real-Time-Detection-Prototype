@@ -24,6 +24,7 @@ const T = [
 ["Back to live", "실시간 관측으로 돌아가기", "प्रत्यक्ष मापनमा फर्कनुहोस्"],
 ["60× speed", "60배속", "६० गुणा गति"],
 ["Privacy", "개인정보 처리방침", "गोपनीयता नीति"],
+["In a landslide, call the local emergency number, then follow the evacuation routes set by the local authorities.", "산사태가 발생하면 현지 긴급번호로 연락한 뒤, 현지 당국이 안내하는 대피로를 따라 주시기 바랍니다.", "पहिरो गएमा स्थानीय आपतकालीन नम्बरमा फोन गर्नुहोस् र स्थानीय निकायले तोकेको सुरक्षित बाटो पछ्याउनुहोस्।"],
 ["Notices arrive only while this app is open on the screen.", "앱이 화면에 켜져 있을 때만 알림이 울립니다.", "एप स्क्रिनमा खुला हुँदा मात्र सूचना आउँछ।"],
 ["Keep the screen on and the device charging to go on watching. When the app is closed or the phone or computer is locked, nothing is detected.", "계속 관측하려면 충전기를 연결하고 화면을 켜 두시기 바랍니다. 앱을 닫거나 휴대전화나 컴퓨터가 잠기면 관측이 중단됩니다.", "मापन जारी राख्न फोन चार्जमा राखी स्क्रिन खुला राख्नुहुन अनुरोध छ। एप बन्द गर्दा वा फोन वा कम्प्युटर लक हुँदा मापन रोकिन्छ।"],
 ["Student prototype. It is not a warning system and must not be used as one.", "학생이 연구용으로 만든 시험판입니다. 재난 경보 용도로는 사용할 수 없습니다.", "यो विद्यार्थीले अनुसन्धानका लागि बनाएको परीक्षण संस्करण हो। विपद् चेतावनीका लागि प्रयोग गर्न मिल्दैन।"],
