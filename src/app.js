@@ -89,13 +89,14 @@ document.addEventListener('click', e => {
 // a replay or live start from Settings closes the page so the map is seen
 $('more').addEventListener('click', e => { if (B.classList.contains('appui') && e.target.closest('[data-preset],#btnReplay,#btnLive')) { closeDrawers(); toMap(); } });
 
+$('lgMore').addEventListener('toggle', () => dispatchEvent(new Event('resize')));
 // unacknowledged alerts on the tab
 new MutationObserver(() => { const s = window.__xcheck && __xcheck.state; if (!s) return; const n = s.alarms.filter(a => a.level !== 'info' && !a.ack), b = $('alBadge'); b.hidden = !n.length; b.textContent = n.length; b.className = 'badge' + (n.some(a => a.level === 'red') ? '' : ' orange'); }).observe($('alarmBody'), { childList:true });
 new MutationObserver(() => B.classList.toggle('live-ok', ['chipEmsc', 'chipUsgs', 'chipWave'].every(i => $(i).classList.contains('ok')))).observe($('statusBlock'), { attributes:true, subtree:true, attributeFilter:['class'] });
 $('btnAbout').addEventListener('click', () => so.classList.remove('open')); $('btnSettings').addEventListener('click', () => so.classList.remove('open'));
 new ResizeObserver(() => B.style.setProperty('--sth', $('banner').offsetHeight + 'px')).observe($('banner'));
 
-addEventListener('langchange2', () => { window.RID_TITLE = document.querySelector('.top h1').textContent; dispatchEvent(new Event('rid-title')); document.querySelector('meta[name="apple-mobile-web-app-title"]').content = I18N.lang === 'ko' ? '산사태 탐지기' : 'Rock-Ice Detector'; document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === I18N.lang))); document.querySelectorAll('.tr-note').forEach(n => { n.style.display = I18N.lang === 'en' ? 'none' : ''; }); $('lnkPrivacy').href = 'privacy.html#' + I18N.lang; aboutLang(); });
+addEventListener('langchange2', () => { window.RID_TITLE = document.querySelector('.top h1').textContent; dispatchEvent(new Event('rid-title')); document.querySelector('meta[name="apple-mobile-web-app-title"]').content = I18N.lang === 'ko' ? '산사태 탐지기' : 'Rock-Ice Detector'; document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === I18N.lang))); document.querySelectorAll('.tr-note').forEach(n => { n.style.display = I18N.lang === 'en' ? 'none' : ''; }); $('lnkPrivacy').href = 'privacy.html#' + I18N.lang; aboutLang(); dispatchEvent(new Event('resize')); });  // resize: the map and waveform labels are drawn again
 
 // one look in two layouts: 'phone' (tabs at the foot) and 'desk' (menu on the left, panel beside the map)
 const mode = () => {
