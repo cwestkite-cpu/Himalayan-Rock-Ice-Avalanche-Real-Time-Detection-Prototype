@@ -31,9 +31,13 @@ once('h("banner").addEventListener("click",I=>{', 'h("banner").addEventListener(
 once('let Q=()=>{let I=JB();I&&!h("alarmPop").hidden', 'let Q=()=>{if(G.rev&&!h("alarmPop").hidden){G.rev=null,oA();return}let I=JB();I&&!h("alarmPop").hidden', 'close the notice');
 once('let M=JB();Q(),fM(),', 'let M=G.rev||JB(),RV=G.rev;Q(),fM(),RV&&RV.lat!=null&&RV.lon!=null&&iI(RV.lon,RV.lat,3.2),', 'view map');
 once('bG(B),ZC(),', 'bG(B),RID_TICK(),ZC(),', 'refresh the card');
-// 2. on a phone the map opens on central Nepal, not on the newest earthquake
-once('j.lon=B.lon,j.lat=B.lat,j.k=mG,m())}', 'YA.mode==="phone"||(j.lon=B.lon,j.lat=B.lat,j.k=mG),m())}', 'first view');
-once('let w=Math.max(1e-6,E*j.k),I=A/2/(yA*w)', 'YA.mode==="phone"&&!j.touched&&!j.set&&A>0&&Q>0&&document.body.classList.contains("appui")&&(j.set=1,j.lon=85.6,j.lat=28.2,j.k=(j.kMin||1)*1.35);let w=Math.max(1e-6,E*j.k),I=A/2/(yA*w)', 'phone view');
+// 2. the map opens on Nepal, not on the newest earthquake
+once('j.lon=B.lon,j.lat=B.lat,j.k=mG,m())}', 'm())}', 'first view');
+once('let w=Math.max(1e-6,E*j.k),I=A/2/(yA*w)', '!j.touched&&!j.set&&A>0&&Q>0&&document.body.classList.contains("appui")&&(j.set=1,j.lon=YA.mode==="phone"?85.6:84.8,j.lat=28.2,j.k=(j.kMin||1)*1.35);let w=Math.max(1e-6,E*j.k),I=A/2/(yA*w)', 'phone view');
+// one layout for phones and small tablets, one for wide windows; the selected event opens inside the list in both
+once('phone:matchMedia("(max-width:600px), (max-width:900px) and (max-height:500px)")', 'phone:matchMedia("(max-width:900px)")', 'layout switch');
+once('let Q=YA.mode==="phone"&&G.selected?[', 'let Q=G.selected?[', 'event detail in the list');
+once('function cU(B){G.selected=B,m(),', 'function cU(B){G.selected=B,m(),dispatchEvent(new Event("rid-pick")),', 'event picked on the map');
 // 3. the legend stays folded on a phone
 once('D&&F.hidden&&YA.mode==="phone"&&VC(!1),F.hidden=!D', 'F.hidden=!D', 'legend');
 // 4. place and advice first, then the details (order set in app.css)
