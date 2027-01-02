@@ -95,7 +95,7 @@ new MutationObserver(() => B.classList.toggle('live-ok', ['chipEmsc', 'chipUsgs'
 $('btnAbout').addEventListener('click', () => so.classList.remove('open')); $('btnSettings').addEventListener('click', () => so.classList.remove('open'));
 new ResizeObserver(() => B.style.setProperty('--sth', $('banner').offsetHeight + 'px')).observe($('banner'));
 
-addEventListener('langchange2', () => { document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === I18N.lang))); document.querySelectorAll('.tr-note').forEach(n => { n.style.display = I18N.lang === 'en' ? 'none' : ''; }); $('lnkPrivacy').href = 'privacy.html#' + I18N.lang; aboutLang(); });
+addEventListener('langchange2', () => { window.RID_TITLE = document.querySelector('.top h1').textContent; dispatchEvent(new Event('rid-title')); document.querySelector('meta[name="apple-mobile-web-app-title"]').content = I18N.lang === 'ko' ? '산사태 탐지기' : 'Rock-Ice Detector'; document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === I18N.lang))); document.querySelectorAll('.tr-note').forEach(n => { n.style.display = I18N.lang === 'en' ? 'none' : ''; }); $('lnkPrivacy').href = 'privacy.html#' + I18N.lang; aboutLang(); });
 
 // one look in two layouts: 'phone' (tabs at the foot) and 'desk' (menu on the left, panel beside the map)
 const mode = () => {

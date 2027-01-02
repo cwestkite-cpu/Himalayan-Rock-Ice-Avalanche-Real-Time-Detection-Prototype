@@ -34,6 +34,8 @@ once('bG(B),ZC(),', 'bG(B),RID_TICK(),ZC(),', 'refresh the card');
 // 2. the map opens on Nepal, not on the newest earthquake
 once('j.lon=B.lon,j.lat=B.lat,j.k=mG,m())}', 'm())}', 'first view');
 once('let w=Math.max(1e-6,E*j.k),I=A/2/(yA*w)', '!j.touched&&!j.set&&A>0&&Q>0&&document.body.classList.contains("appui")&&(j.set=1,j.lon=YA.mode==="phone"?85.6:84.8,j.lat=28.2,j.k=(j.kMin||1)*1.35);let w=Math.max(1e-6,E*j.k),I=A/2/(yA*w)', 'phone view');
+// the browser tab shows the title in the chosen language
+once('KI=document.title;', 'KI=document.title;addEventListener("rid-title",()=>{KI=window.RID_TITLE,FQ||(document.title=KI)});', 'tab title');
 // one layout for phones and small tablets, one for wide windows; the selected event opens inside the list in both
 once('phone:matchMedia("(max-width:600px), (max-width:900px) and (max-height:500px)")', 'phone:matchMedia("(max-width:900px)")', 'layout switch');
 once('let Q=YA.mode==="phone"&&G.selected?[', 'let Q=G.selected?[', 'event detail in the list');
